@@ -502,6 +502,50 @@ footer{border-top:1px solid var(--line);margin-top:30px}
 .lvl-desc b{color:var(--ink);font-family:var(--fdisplay);font-weight:600;font-size:18px}
 .lvl-desc .em{font-size:22px;margin-right:4px}
 
+
+/* booking wizard */
+.wiz-bg{position:fixed;inset:0;background:rgba(18,26,43,.6);backdrop-filter:blur(6px);
+  display:none;place-items:center;z-index:120;padding:18px}
+.wiz-bg.open{display:grid;animation:pop .22s ease}
+.wiz{background:var(--panel);border:1px solid var(--line-2);border-radius:26px;max-width:480px;width:100%;
+  box-shadow:var(--shadow-lg);overflow:hidden;position:relative}
+.wiz-head{padding:22px 26px 0;position:relative}
+.wiz-close{position:absolute;top:16px;right:18px;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink-faint);line-height:1;z-index:2}
+.wiz-dots{display:flex;gap:7px;margin-bottom:16px}
+.wiz-dots i{height:6px;flex:1;border-radius:3px;background:var(--line-2);transition:background .3s}
+.wiz-dots i.on{background:linear-gradient(90deg,var(--teal),var(--grape))}
+.wiz-body{padding:4px 26px 26px}
+.wiz-step{display:none}
+.wiz-step.show{display:block;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.wiz-eyebrow{font-family:var(--fmono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.wiz h3{font-size:25px;margin:8px 0 18px}
+.wiz-opts{display:grid;gap:11px}
+.wiz-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel);border:2px solid var(--line);border-radius:15px;padding:15px 17px;
+  font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);transition:all .17s}
+.wiz-opt:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow-s)}
+.wiz-opt.sel{border-color:var(--teal);background:linear-gradient(135deg,rgba(14,165,164,.1),rgba(124,92,255,.08))}
+.wiz-opt .em{font-size:24px;flex-shrink:0}
+.wiz-opt small{display:block;font-weight:500;font-size:13px;color:var(--ink-faint);margin-top:2px}
+.wiz-slots{display:flex;flex-wrap:wrap;gap:9px}
+.wiz-slot{cursor:pointer;background:linear-gradient(135deg,rgba(14,165,164,.12),rgba(45,212,191,.12));
+  color:var(--teal-d);border:2px solid transparent;border-radius:11px;padding:10px 14px;
+  font-family:var(--fmono);font-weight:700;font-size:14px;transition:all .15s}
+.wiz-slot:hover,.wiz-slot.sel{border-color:var(--teal);transform:translateY(-2px)}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+.wiz-back{background:none;border:none;color:var(--ink-faint);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:8px}
+.wiz-back:hover{color:var(--teal)}
+.wiz-back[hidden]{visibility:hidden}
+/* summary */
+.wiz-sum{background:var(--wash);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.wiz-sum .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line-2);font-size:15px}
+.wiz-sum .row:last-child{border-bottom:none}
+.wiz-sum .row b{color:var(--ink-faint);font-weight:600}
+.wiz-sum .row span{font-weight:700;text-align:right}
+.wiz .btn-tg{width:100%;justify-content:center;font-size:17px;padding:16px}
+.wiz .done-ic{font-size:46px;text-align:center;margin-bottom:6px}
+
 </style>
 <script>(function(){try{var r=document.documentElement;
   try{localStorage.removeItem('tp-theme');}catch(e){}
@@ -517,7 +561,7 @@ footer{border-top:1px solid var(--line);margin-top:30px}
     <nav class="nav-links">
       <a href="#formaty">Формати</a><a href="#poziomy">Рівні</a>
       <a href="#cennik">Ціни</a><a href="#grafik">Розклад</a>
-      <a href="#grafik" class="btn btn-primary nav-cta" style="padding:11px 22px;font-size:15px">Записатися</a>
+      <button class="btn btn-primary nav-cta" id="navBook" style="padding:11px 22px;font-size:15px">Записатися</button>
     </nav>
   </div>
 </header>
@@ -534,7 +578,7 @@ footer{border-top:1px solid var(--line);margin-top:30px}
         <h1><span class="cz"><span class="wave">Cześć</span>!</span><br>Польська, якою ти <span class="u1">заговориш</span>.</h1>
         <p class="lead">Індивідуальні уроки для життя, навчання та роботи в Польщі. На моїх заняттях ти говориш із першого уроку, а програму я складаю саме під твою мету й темп — без нудних підручників.</p>
         <div class="hero-cta">
-          <a href="#grafik" class="btn btn-primary">Обрати час →</a>
+          <button class="btn btn-primary" id="heroBook">Записатися за 1 хв →</button>
           <a id="tgHero" class="btn btn-ghost" target="_blank" rel="noopener">💬 Написати в Telegram</a>
         </div>
         <div class="hero-stats">
@@ -720,14 +764,54 @@ footer{border-top:1px solid var(--line);margin-top:30px}
     <span style="color:var(--ink-faint)">© <span id="yr"></span> · усі права захищено</span></div>
 </div></footer>
 
-<div class="modal-bg" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <button class="close" id="mClose" aria-label="Закрити">×</button>
-  <h3 id="mTitle">Запис на урок ✨</h3>
-  <div class="slot-badge" id="mSlot">Пн · 18:00</div>
-  <p>Супер! Залишилось підтвердити час у Telegram — я відповім і закріплю за тобою це віконце.</p>
-  <div class="mrow">
-    <a id="mTg" class="btn btn-primary" target="_blank" rel="noopener">Підтвердити</a>
-    <a id="mCal" class="btn btn-ghost" target="_blank" rel="noopener">+ У календар</a>
+<div class="wiz-bg" id="wiz"><div class="wiz" role="dialog" aria-modal="true">
+  <div class="wiz-head">
+    <button class="wiz-close" id="wizClose" aria-label="Закрити">×</button>
+    <div class="wiz-dots"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="wiz-body">
+    <div class="wiz-step" data-s="0">
+      <p class="wiz-eyebrow">Крок 1 з 4</p><h3>Яка твоя мета? 🎯</h3>
+      <div class="wiz-opts">
+        <button class="wiz-opt" data-k="goal" data-v="Вільно говорити"><span class="em">💬</span><span>Вільно говорити<small>розмовна практика без страху</small></span></button>
+        <button class="wiz-opt" data-k="goal" data-v="Навчання / робота"><span class="em">🎓</span><span>Навчання / робота<small>для студій і працевлаштування</small></span></button>
+        <button class="wiz-opt" data-k="goal" data-v="Karta Polaka / іспит"><span class="em">📜</span><span>Karta Polaka / іспит<small>підготовка до співбесіди</small></span></button>
+        <button class="wiz-opt" data-k="goal" data-v="Переїзд до Польщі"><span class="em">✈️</span><span>Переїзд до Польщі<small>мова для життя й побуту</small></span></button>
+      </div>
+    </div>
+    <div class="wiz-step" data-s="1">
+      <p class="wiz-eyebrow">Крок 2 з 4</p><h3>Твій рівень польської?</h3>
+      <div class="wiz-opts">
+        <button class="wiz-opt" data-k="level" data-v="З нуля"><span class="em">🌱</span><span>З нуля<small>ще не вчив(-ла)</small></span></button>
+        <button class="wiz-opt" data-k="level" data-v="Щось знаю (A1–A2)"><span class="em">📖</span><span>Щось знаю<small>базові слова та фрази</small></span></button>
+        <button class="wiz-opt" data-k="level" data-v="Середній (B1–B2)"><span class="em">💬</span><span>Середній<small>вже спілкуюся</small></span></button>
+        <button class="wiz-opt" data-k="level" data-v="Не знаю — визнач"><span class="em">🤔</span><span>Не знаю<small>визначимо на пробному</small></span></button>
+      </div>
+    </div>
+    <div class="wiz-step" data-s="2">
+      <p class="wiz-eyebrow">Крок 3 з 4</p><h3>Як зручно займатися?</h3>
+      <div class="wiz-opts">
+        <button class="wiz-opt" data-k="format" data-v="Онлайн"><span class="em">💻</span><span>Онлайн<small>з будь-якої точки світу</small></span></button>
+        <button class="wiz-opt" data-k="format" data-v="Офлайн"><span class="em">📍</span><span>Офлайн<small>за домовленістю</small></span></button>
+      </div>
+    </div>
+    <div class="wiz-step" data-s="3">
+      <p class="wiz-eyebrow">Крок 4 з 4</p><h3>Коли зручно? ⏰</h3>
+      <div class="wiz-slots" id="wizSlots"></div>
+      <button class="wiz-opt" data-k="time" data-v="Інший час — обговоримо" style="margin-top:11px"><span class="em">✍️</span><span>Інший час<small>узгодимо в Telegram</small></span></button>
+    </div>
+    <div class="wiz-step" data-s="4">
+      <div class="done-ic">🎉</div>
+      <p class="wiz-eyebrow" style="text-align:center">Майже готово</p>
+      <h3 style="text-align:center">Твоя заявка на урок</h3>
+      <div class="wiz-sum" id="wizSum"></div>
+      <a class="btn btn-primary btn-tg" id="wizTg" target="_blank" rel="noopener">💬 Надіслати в Telegram →</a>
+      <p style="text-align:center;color:var(--ink-faint);font-size:13.5px;margin-top:12px">Відкриється чат — лишиться тільки натиснути «надіслати»</p>
+    </div>
+    <div class="wiz-nav">
+      <button class="wiz-back" id="wizBack" hidden>← Назад</button>
+      <span style="font-size:13px;color:var(--ink-faint)" id="wizHint">Обери варіант, щоб продовжити</span>
+    </div>
   </div>
 </div></div>
 
@@ -793,23 +877,70 @@ footer{border-top:1px solid var(--line);margin-top:30px}
   }
   render();
 
-  var modal=document.getElementById('modal');
-  function openBook(s){
-    document.getElementById('mSlot').textContent=s.day+' · '+s.time;
-    setTg('mTg','Хочу записатися на урок польської: '+s.day+' '+s.time+'. Підтвердите?');
-    try{
-      var idx=DAYS.indexOf(s.day),now=new Date(),cur=(now.getDay()+6)%7,add=(idx-cur+7)%7;if(add===0)add=7;
-      var dt=new Date(now);dt.setDate(now.getDate()+add);var hm=s.time.split(':');dt.setHours(+hm[0],+hm[1],0,0);
-      var end=new Date(dt.getTime()+36e5);
-      function z(n){return(n<10?'0':'')+n;}function f(d){return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'T'+z(d.getHours())+z(d.getMinutes())+'00';}
-      document.getElementById('mCal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Lekcja polskiego — урок польської')+'&dates='+f(dt)+'/'+f(end)+'&details='+encodeURIComponent('Урок польської. Telegram: https://t.me/'+TG);
-    }catch(e){document.getElementById('mCal').href=tgUrl('');}
-    modal.classList.add('open');
+  // ---- booking wizard ----
+  var wiz=document.getElementById('wiz'), wizSteps=wiz.querySelectorAll('.wiz-step'),
+      wizDots=wiz.querySelectorAll('.wiz-dots i'), wizBack=document.getElementById('wizBack'),
+      wizHint=document.getElementById('wizHint');
+  var wizState={goal:'',level:'',format:'',time:''}, wizStep=0;
+  function wizShow(n){
+    wizStep=n;
+    wizSteps.forEach(function(st){st.classList.toggle('show', +st.dataset.s===n);});
+    wizDots.forEach(function(d,i){d.classList.toggle('on', i<=Math.min(n,3));});
+    wizBack.hidden = n===0;
+    wizHint.style.display = n>=4 ? 'none' : '';
+    if(n===3) buildWizSlots();
+    if(n===4) buildWizSum();
   }
-  function closeBook(){modal.classList.remove('open');}
-  document.getElementById('mClose').addEventListener('click',closeBook);
-  modal.addEventListener('click',function(e){if(e.target===modal)closeBook();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBook();});
+  function buildWizSlots(){
+    var box=document.getElementById('wizSlots');box.innerHTML='';
+    var free=slots.filter(function(s){return s.status!=='booked';})
+      .sort(function(a,b){return DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||(a.time<b.time?-1:1);});
+    free.slice(0,10).forEach(function(s){
+      var b=document.createElement('button');b.className='wiz-slot';b.textContent=s.day+' '+s.time;
+      b.addEventListener('click',function(){
+        box.querySelectorAll('.wiz-slot').forEach(function(x){x.classList.remove('sel');});
+        b.classList.add('sel');wizState.time=s.day+' '+s.time;
+        setTimeout(function(){wizShow(4);},180);
+      });
+      box.appendChild(b);
+    });
+    if(!free.length){var e=document.createElement('span');e.style.cssText='color:var(--ink-faint);font-size:14px';e.textContent='Напишемо час у Telegram';box.appendChild(e);}
+  }
+  function buildWizSum(){
+    var s=document.getElementById('wizSum');
+    s.innerHTML='';
+    [['🎯 Мета',wizState.goal],['📊 Рівень',wizState.level],['💻 Формат',wizState.format],['⏰ Час',wizState.time]].forEach(function(p){
+      if(!p[1])return;
+      var r=document.createElement('div');r.className='row';
+      var b=document.createElement('b');b.textContent=p[0];var v=document.createElement('span');v.textContent=p[1];
+      r.appendChild(b);r.appendChild(v);s.appendChild(r);
+    });
+    var msg='Доброго дня! 🙂 Хочу записатися на урок польської:\n'+
+      '🎯 Мета: '+wizState.goal+'\n📊 Рівень: '+wizState.level+'\n💻 Формат: '+wizState.format+'\n⏰ Час: '+wizState.time+'\n\nЧекаю на відповідь!';
+    document.getElementById('wizTg').href=tgUrl(msg);
+  }
+  function openWiz(preset){
+    wizState={goal:'',level:'',format:'',time:''};
+    wiz.querySelectorAll('.wiz-opt.sel').forEach(function(o){o.classList.remove('sel');});
+    if(preset){wizState.time=preset.day+' '+preset.time;}
+    wizShow(0);wiz.classList.add('open');
+  }
+  function closeWiz(){wiz.classList.remove('open');}
+  wiz.querySelectorAll('.wiz-opt').forEach(function(o){
+    o.addEventListener('click',function(){
+      var k=o.dataset.k;wizState[k]=o.dataset.v;
+      o.parentNode.querySelectorAll('.wiz-opt').forEach(function(x){x.classList.remove('sel');});
+      o.classList.add('sel');
+      var nxt=wizStep+1;
+      setTimeout(function(){wizShow(nxt>4?4:nxt);},200);
+    });
+  });
+  wizBack.addEventListener('click',function(){if(wizStep>0)wizShow(wizStep-1);});
+  document.getElementById('wizClose').addEventListener('click',closeWiz);
+  wiz.addEventListener('click',function(e){if(e.target===wiz)closeWiz();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeWiz();});
+  var hb=document.getElementById('heroBook');if(hb)hb.addEventListener('click',function(){openWiz();});
+  var nb=document.getElementById('navBook');if(nb)nb.addEventListener('click',function(){openWiz();});
 
   var ADMIN=false;
   week.addEventListener('click',function(e){
@@ -818,7 +949,7 @@ footer{border-top:1px solid var(--line);margin-top:30px}
     var b=e.target.closest('.slot');if(!b)return;
     var s=slots.find(function(x){return x.id===b.dataset.id;});if(!s)return;
     if(ADMIN){s.status=s.status==='free'?'booked':'free';render();return;}
-    if(s.status==='booked')return;openBook(s);
+    if(s.status==='booked')return;openWiz(s);
   });
   document.getElementById('afAdd').addEventListener('click',function(){
     var d=document.getElementById('afDay').value,t=document.getElementById('afTime').value||'18:00';
