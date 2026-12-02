@@ -414,20 +414,6 @@
   </div>
 </div>
 
-<style id="fdfix-css">
-html[data-fd="1"]{filter:invert(1) hue-rotate(180deg) brightness(1.075)}
-html[data-fd="1"] img,html[data-fd="1"] video{filter:invert(1) hue-rotate(180deg)}
-#fdfixBtn{position:fixed;left:10px;bottom:76px;z-index:2147483000;font:700 11px/1.2 system-ui,sans-serif;color:#0f172a;background:#fff;border:1px solid #14b8a6;border-radius:999px;padding:7px 11px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;max-width:70vw}
-@media(min-width:640px){#fdfixBtn{bottom:16px}}
-</style>
-<script id="fdfix-js">
-(function(){var r=document.documentElement,k='pf-fd',on=false;
-try{on=localStorage.getItem(k)==='1'}catch(e){}
-function set(v){on=v;if(v)r.setAttribute('data-fd','1');else r.removeAttribute('data-fd');b.textContent=v?'Вимкнути виправлення кольорів':'Фон темний? Натисніть — зробити білим';try{localStorage.setItem(k,v?'1':'0')}catch(e){}}
-var b=document.createElement('button');b.id='fdfixBtn';b.type='button';b.addEventListener('click',function(){set(!on)});
-document.body.appendChild(b);set(on);
-})();
-</script>
 
 <script>
 (function(){
